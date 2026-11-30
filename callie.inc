@@ -1,9 +1,3 @@
-; ==========================================================
-; callie.inc
-; Author: Callie Russell
-; Game play: dice rolling, results, money, game menu, save
-; ==========================================================
-
 .data
 die1Msg   BYTE "   Die #1: ", 0
 die2Msg   BYTE "   Die #2: ", 0
