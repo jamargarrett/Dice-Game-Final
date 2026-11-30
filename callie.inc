@@ -11,6 +11,12 @@ loseMsg   BYTE "Sorry, you lose!! New Total: $", 0
 pushMsg   BYTE "PUSH!! New Total: $", 0
 brokeMsg  BYTE "You're Broke!", 0
 
+gameMenuMsg  BYTE "----- GAME MENU -----", 0Dh, 0Ah
+             BYTE "1. Roll Dice", 0Dh, 0Ah
+             BYTE "2. Save Game", 0Dh, 0Ah, 0
+gameChoiceMsg BYTE "Enter choice: ", 0
+badChoiceMsg BYTE "Invalid choice, try again.", 0
+savedMsg     BYTE "(Save coming soon)", 0
 
 die1      DWORD ?          ; first die
 die2      DWORD ?          ; second die
@@ -121,3 +127,51 @@ ShowTotal:
 DoneCheck:
     ret
 CheckResult ENDP
+
+; GameMenu
+; Shows Roll Dice / Save Game menu and repeats until
+; the player saves or goes broke, then returns to main menu
+GameMenu PROC
+MenuTop:
+    call Crlf
+    mov  edx, OFFSET gameMenuMsg
+    call WriteString       ; print the menu
+    mov  edx, OFFSET gameChoiceMsg
+    call WriteString       ; print "Enter choice: "
+    call ReadChar          ; AL = key the player pressed
+    call WriteChar         ; show the key on screen
+    call Crlf
+
+    cmp  al, '1'           ; picked Roll Dice?
+    je   DoRoll
+    cmp  al, '2'           ; picked Save Game?
+    je   DoSave
+
+    ; anything else is not a choice
+    mov  edx, OFFSET badChoiceMsg
+    call WriteString
+    call Crlf
+    jmp  MenuTop           ; show the menu again
+
+DoRoll:
+    call PlayRoll          ; roll and print the dice
+    call CheckResult       ; win / lose / push
+    cmp  brokeFlag, 1      ; is the player broke?
+    je   LeaveGame         ; yes -> back to main menu
+    jmp  MenuTop           ; no -> show game menu again
+
+DoSave:
+    call SaveGame          ; save money to the file
+                           ; then fall through to LeaveGame
+LeaveGame:
+    ret                    ; back to Jamar's main menu
+GameMenu ENDP
+
+; SaveGame (TEMPORARY - replaced in step 4)
+; Just prints a message so GameMenu can be tested
+SaveGame PROC
+    mov  edx, OFFSET savedMsg
+    call WriteString
+    call Crlf
+    ret
+SaveGame ENDP
