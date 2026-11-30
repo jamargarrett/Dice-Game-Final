@@ -1,6 +1,10 @@
 ;Callie Russell
 
 .data
+
+betPrompt BYTE "Enter your bet: $", 0
+badBetMsg BYTE "Bet must be at least $1 and no more than your total.", 0
+bet       DWORD 0          ; how much the player is betting
 die1Msg   BYTE "   Die #1: ", 0
 die2Msg   BYTE "   Die #2: ", 0
 totalMsg  BYTE "   TOTAL: ", 0
@@ -94,7 +98,8 @@ CheckResult PROC
     jmp  ShowTotal
 
 WinRoll:
-    add  money, 10         ; win $10
+    mov  eax, bet          ; EAX = bet amount
+    add  money, eax        ; win the bet
     mov  eax, green        ; green text
     call SetTextColor      ;set color
     mov  edx, OFFSET winMsg ;puts address of winMsg into edx
@@ -102,7 +107,8 @@ WinRoll:
     jmp  ShowTotal
 
 LoseRoll:
-    sub  money, 10         ; lose $10
+    mov  eax, bet          ; EAX = bet amount
+    sub  money, eax        ; lose the bet
     cmp  money, 0          ; did money go below 0?
     jge  PrintLose         ; no -> print message
     mov  money, 0          ; yes -> don't let it go negative
@@ -163,6 +169,10 @@ DoRoll:
     je   LeaveGame         ; yes -> back to main menu
     jmp  MenuTop           ; no -> show game menu again
 
+DoRoll:
+    call GetBet            ; ask how much to bet
+    call PlayRoll          ; roll and print the dice
+
 DoSave:
     call SaveGame          ; save money to the file
                            ; then fall through to LeaveGame
@@ -212,3 +222,28 @@ SaveError:
 SaveDone:
     ret
 SaveGame ENDP
+
+; GetBet
+; Asks the player how much to bet
+; Bet must be at least 1 and not more than their money
+; Keeps asking until the bet is good
+GetBet PROC
+BetTop:
+    mov  edx, OFFSET betPrompt
+    call WriteString       ; print "Enter your bet: $"
+    call ReadDec           ; EAX = number the player typed
+
+    cmp  eax, 0            ; bet of 0 (or not a number)?
+    je   BadBet            ; yes -> ask again
+    cmp  eax, money        ; bet more than they have?
+    jg   BadBet            ; yes -> ask again
+
+    mov  bet, eax          ; good bet -> save it
+    ret
+
+BadBet:
+    mov  edx, OFFSET badBetMsg
+    call WriteString       ; print the error
+    call Crlf
+    jmp  BetTop            ; ask again
+GetBet ENDP
