@@ -16,7 +16,10 @@ gameMenuMsg  BYTE "----- GAME MENU -----", 0Dh, 0Ah
              BYTE "2. Save Game", 0Dh, 0Ah, 0
 gameChoiceMsg BYTE "Enter choice: ", 0
 badChoiceMsg BYTE "Invalid choice, try again.", 0
-savedMsg     BYTE "(Save coming soon)", 0
+savedMsg     BYTE "(GAME SAVED!)", 0
+saveErrMsg   BYTE "Error: could not save game.", 0
+saveHandle   HANDLE ?      ; file handle from CreateFile
+saveBytes    DWORD ?       ; number of bytes written
 
 die1      DWORD ?          ; first die
 die2      DWORD ?          ; second die
@@ -166,12 +169,46 @@ DoSave:
 LeaveGame:
     ret                    ; back to Jamar's main menu
 GameMenu ENDP
-
-; SaveGame (TEMPORARY - replaced in step 4)
-; Just prints a message so GameMenu can be tested
+; SaveGame
+; Saves the player's money to their file (fileName)
+; fileName is built by Jamar (name + ".txt")
 SaveGame PROC
+    ; open the file for writing (makes it if it doesn't exist)
+    INVOKE CreateFile,
+        ADDR fileName,          ; ptr to filename
+        GENERIC_WRITE,          ; write to the file
+        DO_NOT_SHARE,           ; share mode
+        NULL,                   ; ptr to security attributes
+        CREATE_ALWAYS,          ; overwrite an existing file
+        FILE_ATTRIBUTE_NORMAL,  ; normal file attribute
+        0                       ; not used
+    mov  saveHandle, eax        ; save the file handle
+
+    ; did the file open?
+    cmp  eax, INVALID_HANDLE_VALUE
+    je   SaveError              ; no -> print error
+
+    ; write the money to the file
+    INVOKE WriteFile,
+        saveHandle,             ; handle to output file
+        ADDR money,             ; ptr to data to write
+        4,                      ; size of money (DWORD = 4 bytes)
+        ADDR saveBytes,         ; place to store bytes written
+        0                       ; not used
+
+    ; close the file
+    INVOKE CloseHandle, saveHandle
+
     mov  edx, OFFSET savedMsg
-    call WriteString
+    call WriteString            ; print "Game saved!"
     call Crlf
+    jmp  SaveDone
+
+SaveError:
+    mov  edx, OFFSET saveErrMsg
+    call WriteString            ; print error message
+    call Crlf
+
+SaveDone:
     ret
 SaveGame ENDP
