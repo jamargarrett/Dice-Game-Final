@@ -1,5 +1,3 @@
-INCLUDE Irvine32.inc
-
 .data
 die1Msg   BYTE "   Die #1: ", 0
 die2Msg   BYTE "   Die #2: ", 0
