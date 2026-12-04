@@ -1,7 +1,7 @@
 .data
-mainmenu  BYTE "1-New Game / 2-Load Game / 3-Quit",0
-prompt    BYTE "Enter Choice: ",0
-enterName BYTE "Enter your name: ",0
+mainMenuMessage  BYTE "1-New Game / 2-Load Game / 3-Quit",0
+prompt    BYTE "Type in your choice and hit enter key: ",0
+enterName BYTE "Type in your name and hit enter key: ",0
 
 choice DWORD ?
 fileHandle DWORD ?
@@ -9,6 +9,7 @@ bytesRead DWORD ?
 noSaveMsg BYTE "Cannot find saved game!",0
 playerName BYTE 30 DUP(0)
 filename BYTE 40 DUP(0)
+money     SDWORD 0     ; player's money 
 
 
 .code
@@ -16,7 +17,7 @@ main PROC
     call Randomize
 Mainmenu:
     call Crlf
-    mov edx,OFFSET mainmenu
+    mov edx,OFFSET mainMenuMessage
     call WriteString
     call Crlf
     mov edx,OFFSET prompt
@@ -113,4 +114,3 @@ BuildFileName PROC
     mov BYTE PTR [edi], 0
 ret
 BuildFileName ENDP
-
