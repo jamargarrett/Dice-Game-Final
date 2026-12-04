@@ -177,12 +177,10 @@ LeaveGame:
     ret                    ; back to Jamar's main menu
 GameMenu ENDP
 ; SaveGame
-; Saves the player's money to their file (fileName)
-; fileName is built by Jamar (name + ".txt")
+; filename is built by Jamar  
 SaveGame PROC
-    ; open the file for writing (makes it if it doesn't exist)
     INVOKE CreateFile,
-        ADDR fileName,          ; ptr to filename
+        ADDR filename,          ; ptr to filename
         GENERIC_WRITE,          ; write to the file
         DO_NOT_SHARE,           ; share mode
         NULL,                   ; ptr to security attributes
