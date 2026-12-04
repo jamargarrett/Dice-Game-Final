@@ -1,5 +1,3 @@
-;Callie Russell
-
 .data
 
 betPrompt BYTE "Enter your bet: $", 0
