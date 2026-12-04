@@ -16,7 +16,7 @@ brokeMsg  BYTE "You're Broke!", 0
 gameMenuMsg  BYTE "----- GAME MENU -----", 0Dh, 0Ah
              BYTE "1. Roll Dice", 0Dh, 0Ah
              BYTE "2. Save Game", 0Dh, 0Ah, 0
-gameChoiceMsg BYTE "Enter choice: ", 0
+gameChoiceMsg BYTE "Type choice and hit enter: ", 0
 badChoiceMsg BYTE "Invalid choice, try again.", 0
 savedMsg     BYTE "(GAME SAVED!)", 0
 saveErrMsg   BYTE "Error: could not save game.", 0
@@ -26,7 +26,6 @@ saveBytes    DWORD ?       ; number of bytes written
 die1      DWORD ?          ; first die
 die2      DWORD ?          ; second die
 total     DWORD ?          ; die1 + die2
-money     SDWORD 0         ; player's money (Jamar sets to 100 or loads it)
 brokeFlag DWORD 0          ; 1 = player is broke, 0 = still playing
 
 .code
