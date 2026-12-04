@@ -1,5 +1,28 @@
 # Dice-Game-Final
 
 Work divided: 
-1. Jamar completed everything prior to the game beginning 
-2. Callie completed everything while the game is being played
+1. Jamar is focused on everything prior to the game beginning 
+2. Callie is focused on everything while the game is being played
+
+
+What the project does
+-The player can start a new game
+-save and load a game
+-roll 2 dice
+-win, lose, or push based on the total they got
+-quit the game
+
+Rules
+-total equals 7 or 11 they win and bet amount is added
+-if total is 2,3,12 they lose and the bet is taken from their total
+-if the number isn't any of these then the balance doesn't get changed
+-if the players balance gets to $0 they can't play and they go back to main menu
+
+Menu for the Game
+-roll the dice
+-Save Game
+-when saving the game the current balance gets saved
+
+Files
+-Jamar.inc
+-Callie.inc
