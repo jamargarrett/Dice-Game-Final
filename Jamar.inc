@@ -5,6 +5,8 @@ enterName BYTE "Enter your name: ",0
 
 choice DWORD ?
 fileHandle DWORD ?
+bytesRead DWORD ?
+noSaveMsg BYTE "Cannot find saved game!",0
 playerName BYTE 30 DUP(0)
 filename BYTE 40 DUP(0)
 
@@ -39,6 +41,7 @@ NewGame:
     mov edx,OFFSET playerName
     mov ecx,SIZEOF playerName
     call ReadString
+    
     mov money, 100
 
     call GameMenu
@@ -46,9 +49,23 @@ NewGame:
     jmp Mainmenu
 LoadGame: 
     mov edx, OFFSET enterName
-    callWriteString
+    call WriteString
     mov edx, OFFSET playerName
-    movecx, SIZEOF playerName
+    mov ecx, SIZEOF playerName
+    call ReadString
+
+    ; Build filename
+    mov esi, OFFSET playerName
+    mov edi, OFFSET filename
+    
+    CopyName:
+    mov al, [esi]
+    mov [edi], al
+
+    ; Open existing save file
+    INVOKE CreateFile, ADDR filename, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0
+
+    mov fileHandle, eax
 
     call GameMenu
     jmp Mainmenu
