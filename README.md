@@ -5,24 +5,24 @@ Work divided:
 2. Callie is focused on everything while the game is being played
 
 
-What the project does
+1. What the project does 
 -The player can start a new game
 -save and load a game
 -roll 2 dice
 -win, lose, or push based on the total they got
 -quit the game
 
-Rules
+2. Rules
 -total equals 7 or 11 they win and bet amount is added
 -if total is 2,3,12 they lose and the bet is taken from their total
 -if the number isn't any of these then the balance doesn't get changed
 -if the players balance gets to $0 they can't play and they go back to main menu
 
-Menu for the Game
+3. Menu for the Game 
 -roll the dice
 -Save Game
 -when saving the game the current balance gets saved
 
-Files
+4. Files
 -Jamar.inc
 -Callie.inc
