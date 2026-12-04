@@ -45,8 +45,10 @@ NewGame:
 
     jmp Mainmenu
 LoadGame: 
-;opens file
-;load money
+    mov edx, OFFSET enterName
+    callWriteString
+    mov edx, OFFSET playerName
+    movecx, SIZEOF playerName
 
     call GameMenu
     jmp Mainmenu
